@@ -63,60 +63,6 @@ suite.entries();
 
 ---
 
-### exclude {/* #suite-exclude */}
-
-<font size="2" style={{position: "relative", top: "-20px"}}>Added in: v1.61</font><x-search>suite.exclude</x-search>
-
-Must be called from inside [reporter.preprocessSuite()](/api/class-reporter.mdx#reporter-preprocess-suite), exclude this suite from the run. Excluded tests do not appear in the report and their body is not executed.
-
-**Usage**
-
-```js
-suite.exclude();
-```
-
----
-
-### fail {/* #suite-fail */}
-
-<font size="2" style={{position: "relative", top: "-20px"}}>Added in: v1.61</font><x-search>suite.fail</x-search>
-
-Must be called from inside [reporter.preprocessSuite()](/api/class-reporter.mdx#reporter-preprocess-suite). Mark every [TestCase] of this suite as expected-to-fail, see [testCase.fail()](/api/class-testcase.mdx#test-case-fail).
-
-**Usage**
-
-```js
-suite.fail();
-suite.fail(reason);
-```
-
-**Arguments**
-- `reason` [string] *(optional)*<a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="suite-fail-option-reason"/><a href="#suite-fail-option-reason" class="list-anchor">#</a>
-  
-  Optional explanation surfaced as the annotation description.
-
----
-
-### fixme {/* #suite-fixme */}
-
-<font size="2" style={{position: "relative", top: "-20px"}}>Added in: v1.61</font><x-search>suite.fixme</x-search>
-
-Must be called from inside [reporter.preprocessSuite()](/api/class-reporter.mdx#reporter-preprocess-suite). Mark every [TestCase] of this suite as fixme, see [testCase.fixme()](/api/class-testcase.mdx#test-case-fixme).
-
-**Usage**
-
-```js
-suite.fixme();
-suite.fixme(reason);
-```
-
-**Arguments**
-- `reason` [string] *(optional)*<a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="suite-fixme-option-reason"/><a href="#suite-fixme-option-reason" class="list-anchor">#</a>
-  
-  Optional explanation surfaced as the annotation description.
-
----
-
 ### project {/* #suite-project */}
 
 <font size="2" style={{position: "relative", top: "-20px"}}>Added in: v1.10</font><x-search>suite.project</x-search>
@@ -131,26 +77,6 @@ suite.project();
 
 **Returns**
 - [FullProject] | [undefined]<a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="suite-project-return"/><a href="#suite-project-return" class="list-anchor">#</a>
-
----
-
-### skip {/* #suite-skip */}
-
-<font size="2" style={{position: "relative", top: "-20px"}}>Added in: v1.61</font><x-search>suite.skip</x-search>
-
-Must be called from inside [reporter.preprocessSuite()](/api/class-reporter.mdx#reporter-preprocess-suite). Mark every [TestCase] of this suite as skipped, see [testCase.skip()](/api/class-testcase.mdx#test-case-skip).
-
-**Usage**
-
-```js
-suite.skip();
-suite.skip(reason);
-```
-
-**Arguments**
-- `reason` [string] *(optional)*<a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="suite-skip-option-reason"/><a href="#suite-skip-option-reason" class="list-anchor">#</a>
-  
-  Optional explanation surfaced as the annotation description.
 
 ---
 
@@ -278,6 +204,11 @@ suite.type
 - "root" | "project" | "file" | "describe"
 
 
+[Android]: /api/class-android.mdx "Android"
+[AndroidDevice]: /api/class-androiddevice.mdx "AndroidDevice"
+[AndroidInput]: /api/class-androidinput.mdx "AndroidInput"
+[AndroidSocket]: /api/class-androidsocket.mdx "AndroidSocket"
+[AndroidWebView]: /api/class-androidwebview.mdx "AndroidWebView"
 [APIRequest]: /api/class-apirequest.mdx "APIRequest"
 [APIRequestContext]: /api/class-apirequestcontext.mdx "APIRequestContext"
 [APIResponse]: /api/class-apiresponse.mdx "APIResponse"
@@ -290,7 +221,6 @@ suite.type
 [Clock]: /api/class-clock.mdx "Clock"
 [ConsoleMessage]: /api/class-consolemessage.mdx "ConsoleMessage"
 [Coverage]: /api/class-coverage.mdx "Coverage"
-[Credentials]: /api/class-credentials.mdx "Credentials"
 [Debugger]: /api/class-debugger.mdx "Debugger"
 [Dialog]: /api/class-dialog.mdx "Dialog"
 [Disposable]: /api/class-disposable.mdx "Disposable"
@@ -323,15 +253,10 @@ suite.type
 [WebError]: /api/class-weberror.mdx "WebError"
 [WebSocket]: /api/class-websocket.mdx "WebSocket"
 [WebSocketRoute]: /api/class-websocketroute.mdx "WebSocketRoute"
-[WebStorage]: /api/class-webstorage.mdx "WebStorage"
 [Worker]: /api/class-worker.mdx "Worker"
 [Electron]: /api/class-electron.mdx "Electron"
 [ElectronApplication]: /api/class-electronapplication.mdx "ElectronApplication"
-[Android]: /api/class-android.mdx "Android"
-[AndroidDevice]: /api/class-androiddevice.mdx "AndroidDevice"
-[AndroidInput]: /api/class-androidinput.mdx "AndroidInput"
-[AndroidSocket]: /api/class-androidsocket.mdx "AndroidSocket"
-[AndroidWebView]: /api/class-androidwebview.mdx "AndroidWebView"
+[ElectronFixtures]: /api/class-electronfixtures.mdx "ElectronFixtures"
 [Fixtures]: /api/class-fixtures.mdx "Fixtures"
 [FullConfig]: /api/class-fullconfig.mdx "FullConfig"
 [FullProject]: /api/class-fullproject.mdx "FullProject"

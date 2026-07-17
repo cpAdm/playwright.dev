@@ -173,9 +173,6 @@ await Frame.DragAndDropAsync(source, target, options);
     
     
     This option has no effect.
-  - `Scroll` `enum ScrollMode { Auto, None }?` *(optional)* <font size="2">Added in: v1.62</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-drag-and-drop-option-scroll"/><a href="#frame-drag-and-drop-option-scroll" class="list-anchor">#</a>
-    
-    Controls whether Playwright scrolls the element into view before performing the action. Defaults to `"auto"`, which scrolls the element into view when necessary, including scrolling nested scrollable containers. When set to `"none"`, Playwright does not scroll the element and the action fails if the element is not already in the viewport. This is useful to assert that an element is reachable by the user without additional scrolling.
   - `SourcePosition` SourcePosition? *(optional)* <font size="2">Added in: v1.14</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-drag-and-drop-option-source-position"/><a href="#frame-drag-and-drop-option-source-position" class="list-anchor">#</a>
     - `X` [float]
       
@@ -236,7 +233,7 @@ Console.WriteLine(await frame.EvaluateAsync<int>("1 + 2")); // prints "3"
 [ElementHandle] instances can be passed as an argument to the [Frame.EvaluateAsync()](/api/class-frame.mdx#frame-evaluate):
 
 ```csharp
-var bodyHandle = await frame.EvaluateHandleAsync("document.body");
+var bodyHandle = await frame.EvaluateAsync("document.body");
 var html = await frame.EvaluateAsync<string>("([body, suffix]) => body.innerHTML + suffix", new object [] { bodyHandle, "hello" });
 await bodyHandle.DisposeAsync();
 ```
@@ -492,11 +489,6 @@ await page
   
   Required aria role.
 - `options` `FrameGetByRoleOptions?` *(optional)*
-  - `Busy` [bool]? *(optional)* <font size="2">Added in: v1.61</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-get-by-role-option-busy"/><a href="#frame-get-by-role-option-busy" class="list-anchor">#</a>
-    
-    An attribute that is usually set by `aria-busy`.
-    
-    Learn more about [`aria-busy`](https://www.w3.org/TR/wai-aria-1.2/#aria-busy).
   - `Checked` [bool]? *(optional)*<a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-get-by-role-option-checked"/><a href="#frame-get-by-role-option-checked" class="list-anchor">#</a>
     
     An attribute that is usually set by `aria-checked` or native `<input type=checkbox>` controls.
@@ -1133,9 +1125,6 @@ await Frame.CheckAsync(selector, options);
       
       
     A point to use relative to the top-left corner of element padding box. If not specified, uses some visible point of the element.
-  - `Scroll` `enum ScrollMode { Auto, None }?` *(optional)* <font size="2">Added in: v1.62</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-check-option-scroll"/><a href="#frame-check-option-scroll" class="list-anchor">#</a>
-    
-    Controls whether Playwright scrolls the element into view before performing the action. Defaults to `"auto"`, which scrolls the element into view when necessary, including scrolling nested scrollable containers. When set to `"none"`, Playwright does not scroll the element and the action fails if the element is not already in the viewport. This is useful to assert that an element is reachable by the user without additional scrolling.
   - `Strict` [bool]? *(optional)* <font size="2">Added in: v1.14</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-check-option-strict"/><a href="#frame-check-option-strict" class="list-anchor">#</a>
     
     When true, the call requires selector to resolve to a single element. If given selector resolves to more than one element, the call throws an exception.
@@ -1213,9 +1202,6 @@ await Frame.ClickAsync(selector, options);
       
       
     A point to use relative to the top-left corner of element padding box. If not specified, uses some visible point of the element.
-  - `Scroll` `enum ScrollMode { Auto, None }?` *(optional)* <font size="2">Added in: v1.62</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-click-option-scroll"/><a href="#frame-click-option-scroll" class="list-anchor">#</a>
-    
-    Controls whether Playwright scrolls the element into view before performing the action. Defaults to `"auto"`, which scrolls the element into view when necessary, including scrolling nested scrollable containers. When set to `"none"`, Playwright does not scroll the element and the action fails if the element is not already in the viewport. This is useful to assert that an element is reachable by the user without additional scrolling.
   - `Strict` [bool]? *(optional)* <font size="2">Added in: v1.14</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-click-option-strict"/><a href="#frame-click-option-strict" class="list-anchor">#</a>
     
     When true, the call requires selector to resolve to a single element. If given selector resolves to more than one element, the call throws an exception.
@@ -1294,9 +1280,6 @@ await Frame.DblClickAsync(selector, options);
       
       
     A point to use relative to the top-left corner of element padding box. If not specified, uses some visible point of the element.
-  - `Scroll` `enum ScrollMode { Auto, None }?` *(optional)* <font size="2">Added in: v1.62</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-dblclick-option-scroll"/><a href="#frame-dblclick-option-scroll" class="list-anchor">#</a>
-    
-    Controls whether Playwright scrolls the element into view before performing the action. Defaults to `"auto"`, which scrolls the element into view when necessary, including scrolling nested scrollable containers. When set to `"none"`, Playwright does not scroll the element and the action fails if the element is not already in the viewport. This is useful to assert that an element is reachable by the user without additional scrolling.
   - `Strict` [bool]? *(optional)* <font size="2">Added in: v1.14</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-dblclick-option-strict"/><a href="#frame-dblclick-option-strict" class="list-anchor">#</a>
     
     When true, the call requires selector to resolve to a single element. If given selector resolves to more than one element, the call throws an exception.
@@ -1641,9 +1624,6 @@ await Frame.HoverAsync(selector, options);
       
       
     A point to use relative to the top-left corner of element padding box. If not specified, uses some visible point of the element.
-  - `Scroll` `enum ScrollMode { Auto, None }?` *(optional)* <font size="2">Added in: v1.62</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-hover-option-scroll"/><a href="#frame-hover-option-scroll" class="list-anchor">#</a>
-    
-    Controls whether Playwright scrolls the element into view before performing the action. Defaults to `"auto"`, which scrolls the element into view when necessary, including scrolling nested scrollable containers. When set to `"none"`, Playwright does not scroll the element and the action fails if the element is not already in the viewport. This is useful to assert that an element is reachable by the user without additional scrolling.
   - `Strict` [bool]? *(optional)* <font size="2">Added in: v1.14</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-hover-option-strict"/><a href="#frame-hover-option-strict" class="list-anchor">#</a>
     
     When true, the call requires selector to resolve to a single element. If given selector resolves to more than one element, the call throws an exception.
@@ -2323,9 +2303,6 @@ await Frame.SetCheckedAsync(selector, checked, options);
       
       
     A point to use relative to the top-left corner of element padding box. If not specified, uses some visible point of the element.
-  - `Scroll` `enum ScrollMode { Auto, None }?` *(optional)* <font size="2">Added in: v1.62</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-set-checked-option-scroll"/><a href="#frame-set-checked-option-scroll" class="list-anchor">#</a>
-    
-    Controls whether Playwright scrolls the element into view before performing the action. Defaults to `"auto"`, which scrolls the element into view when necessary, including scrolling nested scrollable containers. When set to `"none"`, Playwright does not scroll the element and the action fails if the element is not already in the viewport. This is useful to assert that an element is reachable by the user without additional scrolling.
   - `Strict` [bool]? *(optional)*<a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-set-checked-option-strict"/><a href="#frame-set-checked-option-strict" class="list-anchor">#</a>
     
     When true, the call requires selector to resolve to a single element. If given selector resolves to more than one element, the call throws an exception.
@@ -2454,9 +2431,6 @@ await Frame.TapAsync(selector, options);
       
       
     A point to use relative to the top-left corner of element padding box. If not specified, uses some visible point of the element.
-  - `Scroll` `enum ScrollMode { Auto, None }?` *(optional)* <font size="2">Added in: v1.62</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-tap-option-scroll"/><a href="#frame-tap-option-scroll" class="list-anchor">#</a>
-    
-    Controls whether Playwright scrolls the element into view before performing the action. Defaults to `"auto"`, which scrolls the element into view when necessary, including scrolling nested scrollable containers. When set to `"none"`, Playwright does not scroll the element and the action fails if the element is not already in the viewport. This is useful to assert that an element is reachable by the user without additional scrolling.
   - `Strict` [bool]? *(optional)* <font size="2">Added in: v1.14</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-tap-option-strict"/><a href="#frame-tap-option-strict" class="list-anchor">#</a>
     
     When true, the call requires selector to resolve to a single element. If given selector resolves to more than one element, the call throws an exception.
@@ -2607,9 +2581,6 @@ await Frame.UncheckAsync(selector, options);
       
       
     A point to use relative to the top-left corner of element padding box. If not specified, uses some visible point of the element.
-  - `Scroll` `enum ScrollMode { Auto, None }?` *(optional)* <font size="2">Added in: v1.62</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-uncheck-option-scroll"/><a href="#frame-uncheck-option-scroll" class="list-anchor">#</a>
-    
-    Controls whether Playwright scrolls the element into view before performing the action. Defaults to `"auto"`, which scrolls the element into view when necessary, including scrolling nested scrollable containers. When set to `"none"`, Playwright does not scroll the element and the action fails if the element is not already in the viewport. This is useful to assert that an element is reachable by the user without additional scrolling.
   - `Strict` [bool]? *(optional)* <font size="2">Added in: v1.14</font><a aria-hidden="true" tabIndex="-1" class="list-anchor-link" id="frame-uncheck-option-strict"/><a href="#frame-uncheck-option-strict" class="list-anchor">#</a>
     
     When true, the call requires selector to resolve to a single element. If given selector resolves to more than one element, the call throws an exception.
@@ -2737,7 +2708,6 @@ await Frame.WaitForTimeoutAsync(timeout);
 [CDPSessionEvent]: /api/class-cdpsessionevent.mdx "CDPSessionEvent"
 [Clock]: /api/class-clock.mdx "Clock"
 [ConsoleMessage]: /api/class-consolemessage.mdx "ConsoleMessage"
-[Credentials]: /api/class-credentials.mdx "Credentials"
 [Debugger]: /api/class-debugger.mdx "Debugger"
 [Dialog]: /api/class-dialog.mdx "Dialog"
 [Download]: /api/class-download.mdx "Download"
@@ -2768,7 +2738,6 @@ await Frame.WaitForTimeoutAsync(timeout);
 [WebSocket]: /api/class-websocket.mdx "WebSocket"
 [WebSocketFrame]: /api/class-websocketframe.mdx "WebSocketFrame"
 [WebSocketRoute]: /api/class-websocketroute.mdx "WebSocketRoute"
-[WebStorage]: /api/class-webstorage.mdx "WebStorage"
 [Worker]: /api/class-worker.mdx "Worker"
 [Element]: https://developer.mozilla.org/en-US/docs/Web/API/element "Element"
 [EvaluationArgument]: /evaluating.mdx#evaluation-argument "EvaluationArgument"

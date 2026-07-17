@@ -31,20 +31,41 @@ testInfoError.cause
 
 ---
 
-### errorContext {/* #test-info-error-error-context */}
+### matcherResult {/* #test-info-error-matcher-result */}
 
-<font size="2" style={{position: "relative", top: "-20px"}}>Added in: v1.60</font><x-search>testInfoError.errorContext</x-search>
+<font size="2" style={{position: "relative", top: "-20px"}}>Added in: v1.60</font><x-search>testInfoError.matcherResult</x-search>
 
-Additional context for the error, such as the aria snapshot of the receiver at the time of an `expect(...)` matcher failure.
+Structured information about a matcher failure. Set when the error originated from an `expect(...)` matcher; unset otherwise.
 
 **Usage**
 
 ```js
-testInfoError.errorContext
+testInfoError.matcherResult
 ```
 
 **Type**
-- [string]
+- [Object]
+  - `name` [string]
+    
+    Matcher name (e.g. `toBeVisible`).
+  - `pass` [boolean]
+    
+    Whether the matcher passed.
+  - `expected` [Object] *(optional)*
+    
+    Expected value.
+  - `actual` [Object] *(optional)*
+    
+    Received value.
+  - `log` [Array]&lt;[string]&gt; *(optional)*
+    
+    Matcher log lines, if any.
+  - `timeout` [number] *(optional)*
+    
+    Matcher timeout in milliseconds, set when the matcher timed out.
+  - `ariaSnapshot` [string] *(optional)*
+    
+    Aria snapshot of the receiver at the time of failure, if available.
 
 ---
 
@@ -98,6 +119,11 @@ testInfoError.value
 - [string]
 
 
+[Android]: /api/class-android.mdx "Android"
+[AndroidDevice]: /api/class-androiddevice.mdx "AndroidDevice"
+[AndroidInput]: /api/class-androidinput.mdx "AndroidInput"
+[AndroidSocket]: /api/class-androidsocket.mdx "AndroidSocket"
+[AndroidWebView]: /api/class-androidwebview.mdx "AndroidWebView"
 [APIRequest]: /api/class-apirequest.mdx "APIRequest"
 [APIRequestContext]: /api/class-apirequestcontext.mdx "APIRequestContext"
 [APIResponse]: /api/class-apiresponse.mdx "APIResponse"
@@ -110,7 +136,6 @@ testInfoError.value
 [Clock]: /api/class-clock.mdx "Clock"
 [ConsoleMessage]: /api/class-consolemessage.mdx "ConsoleMessage"
 [Coverage]: /api/class-coverage.mdx "Coverage"
-[Credentials]: /api/class-credentials.mdx "Credentials"
 [Debugger]: /api/class-debugger.mdx "Debugger"
 [Dialog]: /api/class-dialog.mdx "Dialog"
 [Disposable]: /api/class-disposable.mdx "Disposable"
@@ -143,15 +168,10 @@ testInfoError.value
 [WebError]: /api/class-weberror.mdx "WebError"
 [WebSocket]: /api/class-websocket.mdx "WebSocket"
 [WebSocketRoute]: /api/class-websocketroute.mdx "WebSocketRoute"
-[WebStorage]: /api/class-webstorage.mdx "WebStorage"
 [Worker]: /api/class-worker.mdx "Worker"
 [Electron]: /api/class-electron.mdx "Electron"
 [ElectronApplication]: /api/class-electronapplication.mdx "ElectronApplication"
-[Android]: /api/class-android.mdx "Android"
-[AndroidDevice]: /api/class-androiddevice.mdx "AndroidDevice"
-[AndroidInput]: /api/class-androidinput.mdx "AndroidInput"
-[AndroidSocket]: /api/class-androidsocket.mdx "AndroidSocket"
-[AndroidWebView]: /api/class-androidwebview.mdx "AndroidWebView"
+[ElectronFixtures]: /api/class-electronfixtures.mdx "ElectronFixtures"
 [Fixtures]: /api/class-fixtures.mdx "Fixtures"
 [FullConfig]: /api/class-fullconfig.mdx "FullConfig"
 [FullProject]: /api/class-fullproject.mdx "FullProject"

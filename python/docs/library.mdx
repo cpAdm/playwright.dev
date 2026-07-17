@@ -8,11 +8,9 @@ import HTMLCard from '@site/src/components/HTMLCard';
 
 ## Installation
 
+### Pip
+
 [<img src="https://badge.fury.io/py/playwright.svg" alt="PyPI version" width="132" height="20" />](https://pypi.python.org/pypi/playwright/)
-
-<Tabs groupId="package-managers" defaultValue="pip" values={[ {label: 'Pip', value: 'pip'}, {label: 'Poetry', value: 'poetry'}, {label: 'uv', value: 'uv'} ] }>
-
-<TabItem value="pip">
 
 ```bash
 pip install --upgrade pip
@@ -20,29 +18,16 @@ pip install playwright
 playwright install
 ```
 
-</TabItem>
+### Conda
 
-<TabItem value="poetry">
-
-```bash
-poetry self update
-poetry add playwright
-playwright install
-```
-
-</TabItem>
-
-<TabItem value="uv">
+[<img src="https://img.shields.io/conda/v/microsoft/playwright" alt="Anaconda version" width="160" height="20" />](https://anaconda.org/Microsoft/playwright)
 
 ```bash
-uv self update
-uv add playwright
+conda config --add channels conda-forge
+conda config --add channels microsoft
+conda install playwright
 playwright install
 ```
-
-</TabItem>
-
-</Tabs>
 
 These commands download the Playwright package and install browser binaries for Chromium, Firefox and WebKit. To modify this behavior see [installation parameters](./browsers.mdx#install-browsers).
 
@@ -225,14 +210,12 @@ Playwright's API is not thread-safe. If you are using Playwright in a multi-thre
 [CDPSession]: /api/class-cdpsession.mdx "CDPSession"
 [Clock]: /api/class-clock.mdx "Clock"
 [ConsoleMessage]: /api/class-consolemessage.mdx "ConsoleMessage"
-[Credentials]: /api/class-credentials.mdx "Credentials"
 [Debugger]: /api/class-debugger.mdx "Debugger"
 [Dialog]: /api/class-dialog.mdx "Dialog"
 [Download]: /api/class-download.mdx "Download"
 [ElementHandle]: /api/class-elementhandle.mdx "ElementHandle"
 [Error]: /api/class-error.mdx "Error"
 [FileChooser]: /api/class-filechooser.mdx "FileChooser"
-[FormData]: /api/class-formdata.mdx "FormData"
 [Frame]: /api/class-frame.mdx "Frame"
 [FrameLocator]: /api/class-framelocator.mdx "FrameLocator"
 [JSHandle]: /api/class-jshandle.mdx "JSHandle"
@@ -255,7 +238,6 @@ Playwright's API is not thread-safe. If you are using Playwright in a multi-thre
 [WebError]: /api/class-weberror.mdx "WebError"
 [WebSocket]: /api/class-websocket.mdx "WebSocket"
 [WebSocketRoute]: /api/class-websocketroute.mdx "WebSocketRoute"
-[WebStorage]: /api/class-webstorage.mdx "WebStorage"
 [Worker]: /api/class-worker.mdx "Worker"
 [Element]: https://developer.mozilla.org/en-US/docs/Web/API/element "Element"
 [EvaluationArgument]: /evaluating.mdx#evaluation-argument "EvaluationArgument"
